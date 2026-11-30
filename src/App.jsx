@@ -1,58 +1,53 @@
 
 import './App.css';
+import Abouts from './Abouts';
+import Projects from './Projects';
+import Contacts from './Contacts';
 
 function App() {
   return (
-    <div>
+    <>
+      {/* TOP NAVIGATION */}
 
-      {/* INTRO */}
+      <nav className="home-nav">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT ME</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
 
-      <section className="portfolio">
+      {/* HOME SECTION */}
 
+      <section className="portfolio" id="home">
         <h1>DHANYA KISHOR</h1>
 
         <h2 className="portfolio-title">
-          {"PORTFOLIO".split("").map((letter, index) => (
+          {'PORTFOLIO'.split('').map((letter, index) => (
             <span
               className="letter"
               key={index}
-              style={{ "--i": index }}
+              style={{ '--i': index }}
             >
               {letter}
             </span>
           ))}
         </h2>
 
-        <p>CREATIVE VIDEO EDITOR & MOTION DESIGNER</p>
-
+        <p>CREATIVE VIDEO EDITOR &amp; MOTION DESIGNER</p>
       </section>
-
 
       {/* ABOUT SECTION */}
 
-      <section className="about">
+      <Abouts />
 
-        <div className="about-content">
+      {/* MY PROJECTS SECTION */}
 
-          <span className="about-label">01 / ABOUT ME</span>
+      <Projects />
 
-          <h2>
-            CREATING
-            <span> VISUAL STORIES.</span>
-          </h2>
+      {/* CONTACT SECTION */}
 
-          <p className="about-description">
-            I'm a creative video editor and motion designer
-            passionate about turning ideas into visually engaging
-            experiences. I create videos, motion graphics and
-            cinematic visuals that bring stories to life.
-          </p>
-
-        </div>
-
-      </section>
-
-    </div>
+      <Contacts />
+    </>
   );
 }
 

@@ -1,3 +1,8 @@
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,13 +16,84 @@ body,
   width: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #000;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-/* MAIN INTRO */
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.home-nav {
+  position: fixed;
+  top: 30px;
+  right: 5%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+
+  opacity: 0;
+  visibility: hidden;
+  animation: navReveal 0.8s ease 3.8s forwards;
+}
+
+.home-nav a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+.home-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: #b45aff;
+  box-shadow: 0 0 10px #a000ff;
+  transition: width 0.3s ease;
+}
+
+.home-nav a:hover {
+  color: #c78aff;
+  text-shadow: 0 0 12px #a000ff;
+}
+
+.home-nav a:hover::after {
+  width: 100%;
+}
+
+/* NAVIGATION ANIMATION */
+
+@keyframes navReveal {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* =========================================
+   MAIN INTRO / HOME PAGE
+========================================= */
 
 .portfolio {
   min-height: 100vh;
@@ -31,21 +107,19 @@ body {
   padding: 30px 12px;
 
   background: #000;
-
   animation: backgroundReveal 1s ease 1s forwards;
 }
 
-/* BLACK SCREEN FIRST */
+/* BACKGROUND ANIMATION */
 
 @keyframes backgroundReveal {
   to {
-    background:
-      radial-gradient(
-        ellipse at center,
-        #241044 0%,
-        #0b0613 48%,
-        #050505 85%
-      );
+    background: radial-gradient(
+      ellipse at center,
+      #241044 0%,
+      #0b0613 48%,
+      #050505 85%
+    );
   }
 }
 
@@ -53,7 +127,7 @@ body {
 
 .portfolio h1 {
   order: 1;
-  margin-bottom:120px;
+  margin-bottom: 35px;
 
   font-size: clamp(10px, 1vw, 16px);
   font-weight: 500;
@@ -86,11 +160,10 @@ body {
   line-height: 1;
   letter-spacing: -2px;
 
-  /* HEIGHT ONLY INCREASE */
-  transform: scaleY(2.6);
+  margin: 0 0 35px;
 }
 
-/* PURPLE STAGGERED LETTERS */
+/* PURPLE LETTERS */
 
 .letter {
   display: inline-block;
@@ -98,10 +171,10 @@ body {
 
   background: linear-gradient(
     180deg,
-    #f0d5ff 0%,
-    #c584f1 25%,
-    #a051dd 60%,
-    #8a20dc 100%
+    #d6a5ff 0%,
+    #a45aff 35%,
+    #8b20ed 75%,
+    #7300d8 100%
   );
 
   background-clip: text;
@@ -118,18 +191,18 @@ body {
   animation-delay: calc(1s + var(--i, 0) * 0.25s);
 }
 
-/* LETTER REVEAL */
+/* LETTER ANIMATION */
 
 @keyframes staggerReveal {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(30px) scaleY(1.5);
     filter: blur(8px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scaleY(1.5);
     filter: blur(0);
   }
 }
@@ -154,8 +227,7 @@ body {
 
 .portfolio p {
   order: 3;
-
-  margin-top: 140px;
+  margin-top: 0;
 
   font-size: clamp(10px, 1.2vw, 15px);
   font-weight: 500;
@@ -188,10 +260,23 @@ body {
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
+  .home-nav {
+    top: 20px;
+    right: 0;
+    left: 0;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 8px;
+  }
+
+  .home-nav a {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
   .portfolio-title {
     font-size: clamp(42px, 12vw, 76px);
     letter-spacing: -1px;
-    transform: scaleY(2.6);
   }
 
   .portfolio h1 {
@@ -201,100 +286,4 @@ body {
   .portfolio p {
     letter-spacing: 2px;
   }
-}
-
-/* ABOUT SECTION */
-
-.about {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 100px 10%;
-
-  background: #08060c;
-  color: white;
-}
-
-.about-content {
-  width: 100%;
-  max-width: 1100px;
-}
-
-/* SMALL LABEL */
-
-.about-label {
-  display: inline-block;
-
-  color: #b56aff;
-  font-size: 13px;
-  letter-spacing: 4px;
-  margin-bottom: 35px;
-}
-
-/* ABOUT HEADING */
-
-.about-content h2 {
-  font-family: Impact, "Arial Black", sans-serif;
-  font-size: clamp(55px, 9vw, 120px);
-  line-height: 0.95;
-  letter-spacing: 1px;
-}
-
-.about-content h2 span {
-  display: block;
-
-  background: linear-gradient(
-    90deg,
-    #c084fc,
-    #8a20dc,
-    #d9a0ff
-  );
-
-  background-clip: text;
-  -webkit-background-clip: text;
-
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* DESCRIPTION */
-
-.about-description {
-  max-width: 650px;
-
-  margin-top: 45px;
-
-  font-size: 17px;
-  line-height: 1.9;
-  letter-spacing: 1px;
-
-  color: #bdb7c7;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-
-  .about {
-    padding: 80px 8%;
-  }
-
-  .about-label {
-    font-size: 11px;
-    letter-spacing: 3px;
-  }
-
-  .about-content h2 {
-    font-size: 58px;
-  }
-
-  .about-description {
-    font-size: 14px;
-    line-height: 1.8;
-    margin-top: 30px;
-  }
-
 }
