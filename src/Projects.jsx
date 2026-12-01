@@ -125,7 +125,7 @@ function Projects() {
         </div>
       ) : (
 
-        <div className="project-gallery">
+        <div className={`project-gallery gallery-${activeCategory}`}>
 
           <div className="gallery-heading">
             <span>

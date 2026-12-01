@@ -960,3 +960,32 @@
     transform: scale(1.12);
   }
 }
+
+/* DESKTOP - Animation and Audio */
+@media (min-width: 901px) {
+  .gallery-animation .projects-back,
+  .gallery-audio .projects-back {
+    top: 20% !important;
+  }
+}
+
+/* MOBILE - CATEGORY ARROW POSITION */
+
+@media (max-width: 900px) {
+
+  /* Posters - kurach koodi up */
+  .gallery-posters .projects-back {
+    top: 34% !important;
+  }
+
+  /* Animation and Audio - same position */
+  .gallery-animation .projects-back,
+  .gallery-audio .projects-back {
+    top: 40% !important;
+  }
+}
+@media (min-width: 901px) {
+  .projects-back {
+    left: 30px !important;
+  }
+}

@@ -824,3 +824,26 @@
     transform: translate(0px, 30px);
   }
 }
+@media (min-width: 901px) {
+  .tools-stage {
+    transform: translateY(90px);
+  }
+}
+@media (max-width: 900px) {
+  .tools-heading {
+    position: relative;
+    top: 35px;
+  }
+}
+@media (min-width: 901px) {
+  .tools-heading {
+    position: relative;
+    top: 40px;
+  }
+}
+@media (min-width: 901px) {
+  .tools-heading {
+    position: relative;
+    top: 180px;
+  }
+}
