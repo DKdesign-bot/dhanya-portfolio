@@ -7,7 +7,6 @@ function Abouts() {
 
   useEffect(() => {
     const section = aboutRef.current;
-
     if (!section) return;
 
     const observer = new IntersectionObserver(
@@ -26,32 +25,46 @@ function Abouts() {
   }, []);
 
   const tools = [
-    { name: 'Ae', fullName: 'After Effects', className: 'ae' },
-    { name: 'Pr', fullName: 'Premiere Pro', className: 'pr' },
-    { name: 'Ps', fullName: 'Photoshop', className: 'ps' },
-    { name: 'An', fullName: 'Animate', className: 'an' },
-    { name: 'Au', fullName: 'Audition', className: 'au' },
+    { name: 'After Effects', short: 'Ae', className: 'tool-ae' },
+    { name: 'Premiere Pro', short: 'Pr', className: 'tool-pr' },
+    { name: 'Photoshop', short: 'Ps', className: 'tool-ps' },
+    { name: 'Animate', short: 'An', className: 'tool-an' },
+    { name: 'Audition', short: 'Au', className: 'tool-au' }
   ];
 
   const goToContact = () => {
     document.getElementById('contact')?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: 'smooth'
     });
   };
 
   return (
-    <section
-      className="about-section"
-      id="about"
-      ref={aboutRef}
-    >
-      <div className="about-bg-glow about-glow-one"></div>
-      <div className="about-bg-glow about-glow-two"></div>
+    <section className="about-section" id="about" ref={aboutRef}>
+
+      {/* BACKGROUND EFFECTS */}
+
+      <div className="about-background-glow"></div>
       <div className="about-grid"></div>
 
+      <div className="about-ribbon ribbon-one"></div>
+      <div className="about-ribbon ribbon-two"></div>
+      <div className="about-ribbon ribbon-three"></div>
+
+      <div className="about-light-streak streak-one"></div>
+      <div className="about-light-streak streak-two"></div>
+
+      <div className="about-particle particle-one"></div>
+      <div className="about-particle particle-two"></div>
+      <div className="about-particle particle-three"></div>
+      <div className="about-particle particle-four"></div>
+
       <div className="about-inner">
+
+        {/* LEFT ABOUT CONTENT */}
+
         <div className="about-left">
-          <span className="about-eyebrow">
+
+          <span className="about-small-title">
             GET TO KNOW ME
           </span>
 
@@ -59,73 +72,88 @@ function Abouts() {
             ABOUT <span>ME</span>
           </h2>
 
-          <p className="about-subtitle">
+          <h4 className="about-subtitle">
             BEHIND THE FRAMES
-          </p>
+          </h4>
 
-          <div className="about-line"></div>
+          <p className="about-description">
+            I'm Dhanya Kishor — a creative enthusiast with a passion
+            for visual storytelling, design, and motion. I enjoy
+            bringing ideas to life through cinematic video editing,
+            motion graphics, posters, and animations.
 
-          <p className="about-intro">
-            I'm <strong>Dhanya Kishor</strong> — a creative
-            video editor and motion designer passionate
-            about transforming ideas into visually
-            engaging stories.
-          </p>
+            <br />
+            <br />
 
-          <p className="about-description about-desc-one">
-            From cinematic editing and motion graphics
-            to posters and animation, I love experimenting
-            with creativity, visuals and storytelling.
-          </p>
-
-          <p className="about-description about-last">
-            I'm always exploring new techniques, pushing
-            creative boundaries and turning ideas into
-            something memorable.
+            My creative process is all about combining storytelling,
+            typography, transitions, sound, and visual elements to
+            create engaging experiences. I'm always excited to learn
+            new techniques and push my creative boundaries.
           </p>
 
           <button
-            className="create-button"
+            className="about-button"
             onClick={goToContact}
           >
-            LET'S CREATE <span>→</span>
+            LET’S CREATE
           </button>
+
         </div>
+
+        {/* CENTER DIVIDER */}
+
+        <div className="about-divider">
+          <span></span>
+        </div>
+
+        {/* RIGHT TOOLS CONTENT */}
 
         <div className="about-right">
-          <h2 className="tools-heading">
-            MY <span>TOOLS</span>
-          </h2>
 
-          <div className="tools-stage">
-            <div className="tools-orbit tools-orbit-one"></div>
-            <div className="tools-orbit tools-orbit-two"></div>
-            <div className="tools-center-glow"></div>
-
-            <div className="tools-track">
-              {tools.map((tool, index) => (
-                <div
-                  className={`tool-item ${tool.className}`}
-                  key={tool.name}
-                  style={{ '--tool-index': index }}
-                >
-                  <div className="tool-icon">
-                    <span>{tool.name}</span>
-                  </div>
-
-                  <p>{tool.fullName}</p>
-                </div>
-              ))}
-            </div>
+          <div className="tools-heading">
+            <span>MY</span>
+            <strong>TOOLS</strong>
           </div>
 
-          <p className="tools-caption">
-            CREATIVITY POWERED BY THE RIGHT TOOLS
-          </p>
+          <div className="tools-stage">
+
+            <div className="tools-center-glow"></div>
+
+            {/* INITIAL ROTATION + CONTINUOUS ROTATION */}
+
+            <div className="tools-carousel-intro">
+
+              <div className="tools-carousel">
+
+                {tools.map((tool, index) => (
+                  <div
+                    className={`tool-item ${tool.className}`}
+                    key={tool.name}
+                    style={{ '--tool-index': index }}
+                    title={tool.name}
+                  >
+
+                    <div className="tool-icon">
+                      {tool.short}
+                    </div>
+
+                    <span className="tool-name">
+                      {tool.name}
+                    </span>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
+
       </div>
 
-      <div className="about-bottom-line"></div>
     </section>
   );
 }

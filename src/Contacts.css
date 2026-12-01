@@ -155,11 +155,11 @@
 
 .contact-card:hover {
   transform: translateY(-10px);
-  border-color: #d000ff;
+  border-color: #d00dfc;
   box-shadow:
-    0 0 20px rgba(174, 0, 255, 0.65),
-    0 0 45px rgba(120, 0, 255, 0.25),
-    inset 0 0 20px rgba(150, 0, 255, 0.2);
+    0 0 20px rgba(178, 44, 240, 0.65),
+    0 0 45px rgba(151, 58, 232, 0.573),
+    inset 0 0 20px rgba(161, 64, 230, 0.2);
 }
 
 /* ICONS */
@@ -291,5 +291,125 @@
   .contact-bottom p {
     font-size: 10px;
     letter-spacing: 4px;
+  }
+}
+
+/* MOBILE - PRESERVE DESKTOP LAYOUT */
+@media (max-width: 900px) {
+  .contact-section {
+    padding: 65px 3%;
+  }
+
+  .contact-heading {
+    margin-bottom: 35px;
+  }
+
+  .contact-eyebrow {
+    font-size: 9px;
+    letter-spacing: 5px;
+  }
+
+  .contact-heading h1 {
+    font-size: clamp(38px, 9vw, 75px);
+    letter-spacing: -2px;
+  }
+
+  .contact-heading p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+  }
+
+  .contact-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    max-width: 100%;
+  }
+
+  .contact-card {
+    min-width: 0;
+    min-height: 125px;
+    padding: 12px 4px;
+    border-radius: 8px;
+  }
+
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 9px;
+  }
+
+  .contact-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .contact-card h3 {
+    font-size: clamp(7px, 1.7vw, 12px);
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+  }
+
+  .contact-card span {
+    font-size: clamp(6px, 1.4vw, 9px);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-bottom {
+    gap: 10px;
+    margin-top: 35px;
+  }
+
+  .contact-bottom span {
+    width: 45px;
+  }
+
+  .contact-bottom p {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .contact-section {
+    padding: 55px 2%;
+  }
+
+  .contact-cards {
+    gap: 5px;
+  }
+
+  .contact-card {
+    min-height: 110px;
+    padding: 8px 2px;
+  }
+
+  .contact-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-card h3 {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .contact-card span {
+    font-size: 6px;
+  }
+
+  .contact-bottom span {
+    width: 25px;
+  }
+
+  .contact-bottom p {
+    font-size: 7px;
+    letter-spacing: 2px;
   }
 }
