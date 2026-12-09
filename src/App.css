@@ -27,7 +27,7 @@ body {
 }
 
 /* =========================================
-   TOP NAVIGATION
+   NAVIGATION
 ========================================= */
 
 .home-nav {
@@ -43,7 +43,7 @@ body {
 
   opacity: 0;
   visibility: hidden;
-  animation: navReveal 0.8s ease 3.8s forwards;
+  animation: navReveal 0.8s ease 3.5s forwards;
 }
 
 .home-nav a {
@@ -77,8 +77,6 @@ body {
   width: 100%;
 }
 
-/* NAVIGATION ANIMATION */
-
 @keyframes navReveal {
   from {
     opacity: 0;
@@ -92,46 +90,72 @@ body {
 }
 
 /* =========================================
-   MAIN INTRO / HOME PAGE
+   HOME SECTION
 ========================================= */
 
 .portfolio {
   min-height: 100vh;
   width: 100%;
+  position: relative;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
   text-align: center;
   overflow: hidden;
   padding: 30px 12px;
 
-  background: #000;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(164, 90, 255, 0.13),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(115, 0, 216, 0.13),
+      transparent 55%
+    ),
+    #030106;
+
   animation: backgroundReveal 1s ease 1s forwards;
 }
 
-/* BACKGROUND ANIMATION */
-
 @keyframes backgroundReveal {
   to {
-    background: radial-gradient(
-      ellipse at center,
-      #241044 0%,
-      #0b0613 48%,
-      #050505 85%
-    );
+    background:
+      radial-gradient(
+        ellipse at top left,
+        rgba(164, 90, 255, 0.13),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at bottom right,
+        rgba(115, 0, 216, 0.13),
+        transparent 55%
+      ),
+      #030106;
   }
 }
 
-/* NAME */
+/* =========================================
+   NAME - DESKTOP POSITION
+========================================= */
 
 .portfolio h1 {
-  order: 1;
-  margin-bottom: 35px;
+  position: absolute;
+  top: 4%;
+  left: 5.5%;
+  z-index: 10;
 
-  font-size: clamp(10px, 1vw, 16px);
-  font-weight: 500;
-  letter-spacing: 7px;
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
   color: #fff;
 
   opacity: 0;
@@ -140,30 +164,46 @@ body {
   animation: nameReveal 0.9s ease 3.5s forwards;
 }
 
-/* PORTFOLIO TITLE */
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   PORTFOLIO TITLE
+========================================= */
 
 .portfolio-title {
-  order: 2;
-
   display: flex;
   justify-content: center;
   align-items: center;
 
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   white-space: nowrap;
   overflow: visible;
 
   font-family: Impact, "Arial Black", sans-serif;
-  font-size: clamp(75px, 19vw, 195px);
+  font-size: clamp(100px, 23vw, 330px);
   font-weight: 900;
   line-height: 1;
   letter-spacing: -2px;
 
-  margin: 0 0 35px;
+  margin: 0;
 }
 
-/* PURPLE LETTERS */
+/* =========================================
+   PORTFOLIO LETTER ANIMATION
+========================================= */
 
 .letter {
   display: inline-block;
@@ -191,8 +231,6 @@ body {
   animation-delay: calc(1s + var(--i, 0) * 0.25s);
 }
 
-/* LETTER ANIMATION */
-
 @keyframes staggerReveal {
   from {
     opacity: 0;
@@ -207,83 +245,158 @@ body {
   }
 }
 
-/* NAME ANIMATION */
+/* =========================================
+   TAGLINE - DESKTOP POSITION
+========================================= */
 
-@keyframes nameReveal {
+.tagline {
+  position: absolute;
+  top: 83%;
+  right: 7%;
+
+  width: auto;
+  padding: 0;
+  margin: 0;
+
+  text-align: left;
+  overflow: hidden;
+}
+
+.tagline p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  color: #fff;
+
+  opacity: 0;
+}
+
+/* FIRST LINE */
+
+.tagline p:nth-child(1) {
+  transform: translateX(-70px);
+  animation: taglineLeft 0.8s ease 4s forwards;
+}
+
+/* SECOND LINE */
+
+.tagline p:nth-child(2) {
+  transform: translateX(-70px);
+  animation: taglineRight 0.8s ease 4.8s forwards;
+}
+
+/* THIRD LINE */
+
+.tagline p:nth-child(3) {
+  transform: translateX(-70px);
+  animation: taglineLeft 0.8s ease 5.6s forwards;
+}
+
+/* LEFT TO RIGHT */
+
+@keyframes taglineLeft {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateX(-70px);
     filter: blur(8px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
     filter: blur(0);
   }
 }
 
-/* TAGLINE */
+/* RIGHT TO LEFT */
 
-.portfolio p {
-  order: 3;
-  margin-top: 0;
-
-  font-size: clamp(10px, 1.2vw, 15px);
-  font-weight: 500;
-  letter-spacing: 4px;
-
-  color: #fff;
-
-  opacity: 0;
-  transform: translateY(20px);
-
-  animation: taglineReveal 0.9s ease 4s forwards;
-}
-
-/* TAGLINE ANIMATION */
-
-@keyframes taglineReveal {
+@keyframes taglineRight {
   from {
     opacity: 0;
-    transform: translateY(20px);
-    filter: blur(6px);
+    transform: translateX(-70px);
+    filter: blur(8px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
     filter: blur(0);
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
 @media (max-width: 600px) {
+
+  /* NAVIGATION - TOP RIGHT */
+
   .home-nav {
-    top: 20px;
-    right: 0;
-    left: 0;
-    justify-content: center;
-    gap: 15px;
-    padding: 0 8px;
+    position: fixed;
+    top: 22px;
+    right: 4%;
+    left: auto;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
   }
 
   .home-nav a {
-    font-size: 9px;
+    font-size: 6px;
     letter-spacing: 1px;
   }
 
-  .portfolio-title {
-    font-size: clamp(42px, 12vw, 76px);
-    letter-spacing: -1px;
-  }
+  /* NAME */
 
   .portfolio h1 {
+    top: 37%;
+    left: 4%;
+    font-size: 6.5px;
     letter-spacing: 4px;
   }
 
-  .portfolio p {
+  /* PORTFOLIO TITLE */
+
+  .portfolio-title {
+    width: 100%;
+    font-size: clamp(60px, 18vw, 115px);
+    letter-spacing: -1px;
+    transform: translateY(-40px);
+  }
+
+  /* TAGLINE */
+
+  .tagline {
+    top: 50.5%;
+    right: 4.5%;
+    text-align: left;
+    width: auto;
+  }
+
+  .tagline p {
+    font-size: 6.5px;
     letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  /* ALL TAGLINES - LEFT TO RIGHT */
+
+  .tagline p:nth-child(1) {
+    animation: taglineLeft 0.8s ease 4s forwards;
+  }
+
+  .tagline p:nth-child(2) {
+    animation: taglineLeft 0.8s ease 4.8s forwards;
+  }
+
+  .tagline p:nth-child(3) {
+    animation: taglineLeft 0.8s ease 5.6s forwards;
   }
 }

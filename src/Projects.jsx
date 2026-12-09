@@ -84,20 +84,10 @@ function Projects() {
         <div className="creative-world">
 
           <div className="projects-heading">
-            <span className="projects-small-title">
-              EXPLORE MY WORK
-            </span>
-
             <h2>
-              MY PROJECTS
-              <span>CREATIVE WORLD.</span>
+              <span className="heading-my">MY</span>
+              <span className="heading-projects">PROJECTS</span>
             </h2>
-
-            <div className="projects-heading-line"></div>
-
-            <p>
-              A collection of creativity, visuals and stories brought to life.
-            </p>
           </div>
 
           <div className="category-grid">
@@ -109,10 +99,7 @@ function Projects() {
                 aria-label={`Open ${category.name}`}
               >
                 <div className="category-image-wrap">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                  />
+                  <img src={category.image} alt={category.name} />
                 </div>
 
                 <span className="category-name">
@@ -127,11 +114,9 @@ function Projects() {
 
         <div className={`project-gallery gallery-${activeCategory}`}>
 
-          <div className="gallery-heading">
-            <span>
-              MY PROJECTS / {currentCategory.name.toUpperCase()}
-            </span>
+          {/* ONLY WHITE GALLERY HEADING */}
 
+          <div className="gallery-heading">
             <h2>{currentCategory.name}</h2>
           </div>
 
@@ -194,9 +179,7 @@ function Projects() {
                     )}
 
                     {activeCategory !== 'audio' && (
-                      <span className="video-play-icon">
-                        ▶
-                      </span>
+                      <span className="video-play-icon">▶</span>
                     )}
 
                   </div>

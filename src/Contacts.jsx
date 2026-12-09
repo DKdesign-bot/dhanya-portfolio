@@ -11,16 +11,12 @@ function Contacts() {
       <div className="contact-content">
 
         <div className="contact-heading">
-          <span className="contact-eyebrow">
-            LET'S CONNECT
-          </span>
 
           <h1>
             <span>CON</span>
             <span className="contact-purple">TACT</span>
           </h1>
 
-          <p>LET'S TALK – CONNECT WITH ME</p>
         </div>
 
         <div className="contact-cards">

@@ -69,26 +69,40 @@ function Abouts() {
           </span>
 
           <h2 className="about-heading">
-            ABOUT <span>ME</span>
+            ABO<span>UT ME</span>
           </h2>
 
           <h4 className="about-subtitle">
             BEHIND THE FRAMES
           </h4>
 
+          {/* PROFESSIONAL INTRODUCTION */}
+
           <p className="about-description">
-            I'm Dhanya Kishor — a creative enthusiast with a passion
-            for visual storytelling, design, and motion. I enjoy
-            bringing ideas to life through cinematic video editing,
-            motion graphics, posters, and animations.
+            I'm Dhanya Kishor, a creative professional passionate
+            about visual storytelling and digital design. My
+            interests include{' '}
+            <span className="intro-highlight">
+              creative video editing
+            </span>
+            ,{' '}
+            <span className="intro-highlight">
+              motion design
+            </span>
+            , and{' '}
+            <span className="intro-highlight">
+              2d animation
+            </span>
+            , where I combine creativity and technical skills to
+            bring ideas to life.
 
             <br />
             <br />
 
-            My creative process is all about combining storytelling,
-            typography, transitions, sound, and visual elements to
-            create engaging experiences. I'm always excited to learn
-            new techniques and push my creative boundaries.
+            I enjoy working on cinematic videos, motion graphics,
+            posters, and animations, with a focus on visual details,
+            storytelling, and engaging experiences. I'm continuously
+            exploring new techniques and developing my creative skills.
           </p>
 
           <button
