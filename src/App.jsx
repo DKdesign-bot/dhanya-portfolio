@@ -4,6 +4,7 @@ import Abouts from './Abouts';
 import Educations from './Educations';
 import Projects from './Projects';
 import Contacts from './Contacts';
+import Thanks from './Thanks';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <a href="#education">EDUCATION</a>
         <a href="#projects">PROJECTS</a>
         <a href="#contact">CONTACT</a>
+        <a href="#thanks">THANKS</a>
       </nav>
 
       {/* HOME SECTION */}
@@ -45,6 +47,8 @@ function App() {
 
       {/* CONTACT */}
       <Contacts />
+      
+      <Thanks />
     </>
   );
 }

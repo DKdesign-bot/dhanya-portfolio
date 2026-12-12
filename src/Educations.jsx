@@ -1,5 +1,6 @@
 
 import './Educations.css';
+import { useEffect, useRef, useState } from 'react';
 
 const education = [
   {
@@ -74,16 +75,42 @@ function GraduationIllustration() {
   return (
     <div className="education-illustration">
       <img
-  src="/images/education-books.png"
-  alt="Graduation cap and books"
-/>
+        src="/images/education-books.png"
+        alt="Graduation cap and books"
+      />
     </div>
   );
 }
 
 function Educations() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="education-section" id="education">
+    <section
+      ref={sectionRef}
+      className={`education-section ${isVisible ? 'education-visible' : ''}`}
+      id="education"
+    >
       <div className="education-grid"></div>
       <div className="education-particles"></div>
       <div className="education-glow education-glow-one"></div>

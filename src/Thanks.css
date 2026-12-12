@@ -1,0 +1,180 @@
+
+.thanks-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(144, 61, 245, 0.10),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(144, 61, 245, 0.10),
+      transparent 40%
+    ),
+    #050407;
+  color: #fff;
+  padding: 60px 7%;
+}
+
+.thanks-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: thanksReveal 1.2s ease forwards;
+}
+
+.thanks-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #b98aff;
+  margin-bottom: 25px;
+}
+
+.thanks-heading {
+  font-size: clamp(65px, 11vw, 150px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -5px;
+  margin: 0;
+  
+}
+
+.thanks-heading span {
+  background: linear-gradient(
+    90deg,
+    #d6a5ff 0%,
+    #903df5 50%,
+    #8218e5 75%,
+    #6c00cb 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(166, 75, 255, 0.35));
+}
+
+.thanks-message {
+  margin-top: 28px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.thanks-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 45px;
+  padding: 13px 25px;
+  border: 1px solid rgba(166, 75, 255, 0.6);
+  border-radius: 30px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+.thanks-home span {
+  color: #b98aff;
+  font-size: 16px;
+}
+
+.thanks-home:hover {
+  background: rgba(144, 61, 245, 0.15);
+  box-shadow: 0 0 25px rgba(144, 61, 245, 0.3);
+  transform: translateY(-3px);
+}
+
+.thanks-bottom {
+  position: absolute;
+  bottom: 28px;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes thanksReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .thanks-section {
+  min-height: 100vh;
+  height: 100vh;
+  padding: 20px 5%;
+}
+
+  .thanks-content {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    top: -10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+  }
+
+  .thanks-eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .thanks-heading {
+  font-size: clamp(48px, 14vw, 82px);
+  letter-spacing: -2px;
+  white-space: nowrap;
+  width: 100%;
+  text-align: center;
+}
+
+  .thanks-message {
+    max-width: 280px;
+    margin: 22px auto 0;
+    font-size: 8px;
+    line-height: 2;
+    letter-spacing: 1.5px;
+  }
+
+  .thanks-home {
+    margin-top: 25px;
+    padding: 9px 18px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    gap: 8px;
+  }
+
+  .thanks-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+    bottom: 20px;
+  }
+}

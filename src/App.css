@@ -352,6 +352,14 @@ body {
     font-size: 6px;
     letter-spacing: 1px;
   }
+    /* HOME PAGE - COMPACT MOBILE HEIGHT */
+
+  .portfolio {
+  min-height: 100vh;
+  height: 100vh;
+  padding: 20px 12px;
+  scroll-snap-align: start;
+}
 
   /* NAME */
 
@@ -399,4 +407,22 @@ body {
   .tagline p:nth-child(3) {
     animation: taglineLeft 0.8s ease 5.6s forwards;
   }
+ @media (max-width: 600px) {
+
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  .portfolio,
+  .about-section,
+  .education-section,
+  .projects-section,
+  .contact-section,
+  .thanks-section {
+    min-height: 100vh;
+    height: 100vh;
+    scroll-snap-align: start;
+  }
+
+}
 }

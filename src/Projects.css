@@ -725,18 +725,16 @@
 
 @media (max-width: 600px) {
   .projects-section {
-    padding: 65px 3%;
-  }
+  min-height: 45vh;
+  padding: 25px 3%;
+}
 
-  .creative-world {
-    min-height: 75vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 34px;
-    padding: 12px 0;
-  }
+.creative-world {
+  min-height: 45vh;
+  gap: 18px;
+  padding: 5px 0;
+  transform: translateY(105px);
+}
 
   .projects-heading {
     width: 100%;
@@ -778,7 +776,7 @@
   }
 
   .category-image-wrap {
-    width: 112%;
+    width: 100%;
   }
 
   .category-name {
@@ -847,27 +845,24 @@
     right: 15px;
   }
 }
-
 /* =========================================
    SMALL PHONES
 ========================================= */
 
 @media (max-width: 380px) {
-  .projects-section {
-    padding-left: 3%;
-    padding-right: 3%;
-  }
+  .creative-world {
+  min-height: 45vh;
+  gap: 18px;
+}
 
   .creative-world {
-    min-height: 75vh;
-    gap: 28px;
+    min-height: 55vh;
+    gap: 24px;
   }
 
   .projects-heading h2 {
-    font-size: 21px;
-    gap: 6px;
-  }
-
+  font-size: clamp(27px, 7vw, 39px);
+}
   .category-grid {
     column-gap: 4px;
   }
@@ -877,7 +872,7 @@
   }
 
   .category-image-wrap {
-    width: 108%;
+    width: 90%;
   }
 
   .category-name {

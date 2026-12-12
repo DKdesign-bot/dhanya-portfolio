@@ -311,11 +311,10 @@
 ========================================= */
 
 @media (max-width: 600px) {
-
-  .contact-section {
-    padding: 65px 3%;
-  }
-
+.contact-section {
+  min-height: 55vh;
+  padding: 25px 3%;
+}
   .contact-heading {
     margin-bottom: 38px;
   }
@@ -348,11 +347,9 @@
     height: 29px;
   }
 
-  .contact-card h3 {
-    font-size: clamp(7px, 1.7vw, 12px);
-    letter-spacing: 0.5px;
-  }
-
+  .contact-heading h1 {
+  font-size: clamp(27px, 7vw, 39px);
+}
   .contact-card span {
     font-size: clamp(6px, 1.4vw, 9px);
   }
@@ -379,8 +376,9 @@
 @media (max-width: 380px) {
 
   .contact-section {
-    padding: 55px 2%;
-  }
+  min-height: 55vh;
+  padding: 20px 2%;
+}
 
   .contact-cards {
     gap: 5px;
