@@ -118,16 +118,10 @@ function Educations() {
 
       <div className="education-container">
         <div className="education-left">
-          <p className="education-eyebrow">MY ACADEMIC JOURNEY</p>
-
           <h1 className="education-heading">
             <span>EDU</span>
             <span className="education-purple">CATION</span>
           </h1>
-
-          <p className="education-tagline">
-            LEARNING <span>•</span> GROWING <span>•</span> EXPLORING
-          </p>
 
           <GraduationIllustration />
         </div>

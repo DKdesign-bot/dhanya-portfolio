@@ -64,10 +64,7 @@ function Abouts() {
 
         <div className="about-left">
 
-          <span className="about-small-title">
-            GET TO KNOW ME
-          </span>
-
+          
           <h2 className="about-heading">
             ABO<span>UT ME</span>
           </h2>

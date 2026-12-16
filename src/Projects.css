@@ -893,3 +893,15 @@
     left: 5px;
   }
 }
+/* DESKTOP - RIGHT POSITION ADJUSTMENT */
+@media (min-width: 901px) {
+
+  .projects-heading {
+    transform: translate(25px, -35px);
+  }
+
+  .category-name {
+    transform: translateX(20px);
+  }
+
+}
